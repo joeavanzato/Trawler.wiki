@@ -10,42 +10,40 @@ This page focuses on providing useful links and information regarding each possi
 * [Startup Items](#startup-items)
 * [BITS Jobs](#bits-jobs)
 * [Windows Accessibility Features](#windows-accessibility-features)
-* PowerShell Profiles
-* Office Add-Ins/Startup Items
-* SilentProcessExit Monitoring
-* Winlogon Helper DLL Hijacking
-* Image File Execution Option Hijacking
-* RDP Shadowing
-* UAC Setting for Remote Sessions
-* Print Monitor DLL Hijacking
-* LSA Security and Authentication Package Hijacking
-* Time Provider DLL Hijacking
-* Print Processor DLL Hijacking
-* Boot/Logon Active Setup Hijacking
-* User Initialization Logon Script Hijacking
-* ScreenSaver Executable Hijacking
-* Netsh DLL Hijacking
-* AppCert DLL Hijacking
-* AppInit DLL Hijacking
-* Application Shimming
-* COM Object Hijacking
-* LSA Notification Hijacking
-* 'Office test' Usage
-* Office GlobalDotName Usage
-* Terminal Services DLL Hijacking 
-* Autodial DLL Hijacking
-* Command AutoRun Processor Abuse
-* Outlook OTM Hijacking
-* Trust Provider Hijacking
-* LNK Target Scanning (Suspicious Terms, Multiple Extensions, Multiple EXEs)
-* Commonly-Masqueraded Windows DLL Names in running process (eg. un-signed WptsExtensions.dll)
-* Scanning Critical OS Directories for Unsigned EXEs/DLLs
-* Un-Quoted Service Path Hijacking
-* PATH Binary Hijacking
-* Common File Association Hijacks and Suspicious Keywords
-* Suspicious Certificate Hunting
-* Office Trusted Location Addin Discovery/Scanning
-* GPO Script Discovery/Scanning
+* [PowerShell Profiles](#powershell-profiles)
+* [Office Startup Addins](#office-startup-addins)
+* [SilentProcessExit Monitoring](#silentprocessexit-monitoring)
+* [Winlogon Helper DLL Hijacking](#winlogon-helper-dll)
+* [Image File Execution Option Hijacking](#image-file-execution-option)
+* [RDP Shadowing](#rdp-shadowing)
+* [Remote UAC Settings](#remote-uac-settings)
+* [Print Monitor DLLs](#print-monitor-dlls)
+* [LSA Security/Authentication Packages](#lsa-securityauthentication-packages)
+* [Time Provider DLLs](#time-provider-dlls)
+* [Print Processor DLLs](#print-processor-dlls)
+* [Boot/Logon Active Setup](#bootlogon-active-setup)
+* [User Initialization Logon Scripts](#user-initialization-logon-scripts)
+* [ScreenSaver Executable](#screensaver-executable)
+* [Netsh DLLs](#netsh-dlls)
+* [AppCert DLLs](#appcert-dlls)
+* [AppInit DLLs](#appinit-dlls)
+* [Application Shimming](#application-shimming)
+* [COM Objects](#com-objects)
+* [LSA Notification](#lsa-notification)
+* ['Office test' Usage](#office-test-usage)
+* [Office GlobalDotName Usage](#office-globaldotname-usage)
+* [Terminal Services / Autodial DLL](#terminal-services--autodial-dll)
+* [Command AutoRun Processor Abuse](#command-autorun-processor-abuse)
+* [Outlook OTM](#outlook-otm)
+* [Trust Provider Hijacking](#trust-providers)
+* [LNK Target Scanning (Suspicious Terms, Multiple Extensions, Multiple EXEs)](#lnk-targets)
+* [Commonly-Masqueraded Windows DLL Names in running process (eg. un-signed WptsExtensions.dll)](#windows-phantom-dlls)
+* [Scanning Critical OS Directories for Unsigned EXEs/DLLs](#unsigned-exedll-in-critical-locations)
+* [Un-Quoted Service Path Hijacking](#service-paths)
+* [PATH Binary Hijacking](#path-os-binary-hijacks)
+* [Common File Association Hijacks and Suspicious Keywords](#file-association-hijacks)
+* [Suspicious Certificate Hunting](#installed-certificates)
+* [GPO Script Discovery/Scanning](#gpo-scripts)
 
 ## Scheduled Tasks
 
@@ -106,3 +104,71 @@ This detection indicates that an installed service is directly using powershell.
 ## BITS Jobs
 
 ## Windows Accessibility Features
+
+## PowerShell Profiles
+
+## Office Startup Addins
+
+## SilentProcessExit Monitoring
+
+## Winlogon Helper DLL
+
+## Image File Execution Option
+
+## RDP Shadowing
+
+## Remote UAC Settings
+
+## Print Monitor DLLs
+
+## LSA Security/Authentication Packages
+
+## Time Provider DLLs
+
+## Print Processor DLLs
+
+## Boot/Logon Active Setup
+
+## User Initialization Logon Scripts
+
+## ScreenSaver Executable
+
+## Netsh DLLs
+
+## AppCert DLLs
+
+## AppInit DLLs
+
+## Application Shimming
+
+## COM Objects
+
+## LSA Notification
+
+## 'Office test' Usage
+
+## Office GlobalDotName Usage
+
+## Terminal Services / Autodial DLL
+
+## Command AutoRun Processor Abuse
+
+## Outlook OTM 
+
+## Trust Providers
+
+## LNK Targets
+
+## Windows 'Phantom' DLLs
+
+## Unsigned EXE/DLL in critical locations
+
+## Service Paths
+
+## PATH OS Binary Hijacks
+
+## File Association Hijacks
+
+## Installed Certificates
+
+## GPO Scripts
