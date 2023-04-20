@@ -60,7 +60,19 @@ Trawler performs multiple detections when examining Scheduled Tasks, listed belo
 Each of these is intended to cover a specific use-case and provide clear information to analysts to help focus efforts.  These are broken out below.
 
 ### Non-Standard Scheduled Task running as SYSTEM
-This indicates that a scheduled task which is not stored in trawler's allow-list is currently setup to run as SYSTEM, the highest privilege on a Windows computer.  This does not mean that the task is inherently malicious - trawler's allow-list is constantly growing but is not all-inclusive of all possible Microsoft tasks and additionally, many legitimate third-party tasks run as SYSTEM by design.  This is meant to highlight **possible** threats to the system - further analysis should be performed to determine whether the task is legitimate or not.
+This detection indicates that a scheduled task which is not stored in trawler's allow-list is currently setup to run as SYSTEM, the highest privilege on a Windows computer.  This does not mean that the task is inherently malicious - trawler's allow-list is constantly growing but is not all-inclusive of all possible Microsoft tasks and additionally, many legitimate third-party tasks run as SYSTEM by design.  This is meant to highlight **possible** threats to the system - further analysis should be performed to determine whether the task is legitimate or not.
 
 ### Scheduled Task contains an IP Address
-This indicates that a scheduled task argument path matched regex patterns for either an IPv4 or IPv6 address - it is possible for false positives to occur should naming conventions for versions or other identifiers match these patterns.  The task arguments and path should be examined to determine whether this is a true-positive or false-positive - malware often includes C2 IP addresses as arguments when installing persistence mechanisms.  
+This detection indicates that a scheduled task argument path matched regex patterns for either an IPv4 or IPv6 address - it is possible for false positives to occur should naming conventions for versions or other identifiers match these patterns.  The task arguments and path should be examined to determine whether this is a true-positive or false-positive - malware often includes C2 IP addresses as arguments when installing persistence mechanisms.  
+
+### Scheduled Task contains suspicious keywords
+This detection indicates that the scheduled task executable path/argument contains at least one 'suspicious' keyword - the list of keywords includes mostly terms that are often associated with various 'one-liner' style persistence techniques such as 'System.Net.Reflection', 'downloadstring', 'frombase64', etc.  The task should be analyzed to ensure it is legitimate.
+
+### User-Created Task running as SYSTEM
+This detection indicates that a task which appears to have been directly created by a user (rather than a corporation such as Microsoft, Google, etc) is running with SYSTEM level privileges.  Malicious tasks will often trigger this due to typically being created by a local or domain user and running with high privileges.
+
+### User Created Task
+This detection indicates that a task which appears to have been directly created by a user (rather than a corporation such as Microsoft, Google, etc) - these tasks should be inspected to ensure they are legitimate.
+
+### Non-Standard Scheduled Task Executable
+This detection is the lowest priority Scheduled Task executable and merely indicates that the alerted task is not present in the trawler allow-list.  The allow-list was initially assembled by examining all 'default' scheduled tasks which occur on Windows 10, 2016, 2019 and 2022 - it is constantly being expanded with 'known-good' items that are part of the Windows OS.  Most third-party software that utilizes a scheduled task will trigger this detection.
