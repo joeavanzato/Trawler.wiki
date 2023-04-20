@@ -52,10 +52,10 @@ This section focuses on providing useful links and information regarding each po
 Trawler performs multiple detections when examining Scheduled Tasks, listed below;
 * [Non-Standard Scheduled Task running as SYSTEM](#non-standard-scheduled-task-running-as-system)
 * [Scheduled Task contains an IP Address](#scheduled-task-contains-an-ip-address)
-* Scheduled Task contains suspicious keywords
-* User-Created Task running as SYSTEM
-* User Created Task
-* Non-Standard Scheduled Task Executable
+* [Scheduled Task contains suspicious keywords](#scheduled-task-contains-suspicious-keywords)
+* [User-Created Task running as SYSTEM](#user-created-task-running-as-system)
+* [User Created Task](#user-created-task)
+* [Non-Standard Scheduled Task Executable](#non-standard-scheduled-task-executable)
 
 Each of these is intended to cover a specific use-case and provide clear information to analysts to help focus efforts.  These are broken out below.
 
