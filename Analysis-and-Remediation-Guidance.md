@@ -1,16 +1,16 @@
-This section focuses on providing useful links and information regarding each possible detection present in trawler to speed up analysis and answer common questions.
+This page focuses on providing useful links and information regarding each possible detection present in trawler to speed up analysis and answer common questions.
 
 # Detection Topics
 * [Scheduled Tasks](#scheduled-tasks)
 * [Users](#users)
 * [Services](#services)
-* Running Processes
-* Network Connections
-* WMI Event Consumers (CommandLine/Script)
-* Startup Item Discovery
-* BITS Jobs Discovery
-* Windows Accessibility Feature Modifications
-* PowerShell Profile Existence
+* [Running Processes](#running-processes)
+* [Network Connections](#network-connections)
+* [WMI Event Consumers](#wmi-event-consumers)
+* [Startup Items](#startup-items)
+* [BITS Jobs](#bits-jobs)
+* [Windows Accessibility Features](#windows-accessibility-features)
+* PowerShell Profiles
 * Office Add-Ins/Startup Items
 * SilentProcessExit Monitoring
 * Winlogon Helper DLL Hijacking
@@ -76,3 +76,33 @@ This detection indicates that a task which appears to have been directly created
 
 ### Non-Standard Scheduled Task Executable
 This detection is the lowest priority Scheduled Task executable and merely indicates that the alerted task is not present in the trawler allow-list.  The allow-list was initially assembled by examining all 'default' scheduled tasks which occur on Windows 10, 2016, 2019 and 2022 - it is constantly being expanded with 'known-good' items that are part of the Windows OS.  Most third-party software that utilizes a scheduled task will trigger this detection.
+
+## Users
+Currently, trawler gathers are local administrators and generates an alert for each one - threat actors often create local administrative accounts for persistence and each account should be reviewed to ensure it is legitimate.
+
+## Services
+Similarly to Scheduled Tasks, trawler executes multiple pieces of detection logic when examining Windows Services, listed below;
+* [Non-Standard Service Path](#non-standard-service-path)
+* [Service launching from cmd.exe](#service-launching-from-cmdexe)
+* [Service launching from powershell.exe](#service-launching-from-powershellexe)
+
+### Non-Standard Service Path
+Like Scheduled Tasks, trawler maintains an allow-list of common Windows Services and alerts when a 'non-standard' service is detected - this can be very common depending on the amount of third-party applications deployed on the system.  Each service should be inspected to ensure it is legitimate.
+
+### Service launching from cmd.exe
+This detection indicates that an installed service is directly using cmd.exe rather than a native service binary - this is uncommon for legitimate applications but often used by malware.
+
+### Service launching from powershell.exe
+This detection indicates that an installed service is directly using powershell.exe rather than a native service binary - this is uncommon for legitimate applications but often used by malware.
+
+## Running Processes
+
+## Network Connections
+
+## WMI Event Consumers
+
+## Startup Items
+
+## BITS Jobs
+
+## Windows Accessibility Features
