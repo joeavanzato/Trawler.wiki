@@ -83,6 +83,7 @@ Similarly to Scheduled Tasks, trawler executes multiple pieces of detection logi
 * [Non-Standard Service Path](#non-standard-service-path)
 * [Service launching from cmd.exe](#service-launching-from-cmdexe)
 * [Service launching from powershell.exe](#service-launching-from-powershellexe)
+* [Service contains known-RAT keyword](#service-contains-known-rat-Keyword)
 
 ### Non-Standard Service Path
 Like Scheduled Tasks, trawler maintains an allow-list of common Windows Services and alerts when a 'non-standard' service is detected - this can be very common depending on the amount of third-party applications deployed on the system.  Each service should be inspected to ensure it is legitimate.
