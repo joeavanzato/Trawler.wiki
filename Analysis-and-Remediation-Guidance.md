@@ -93,6 +93,9 @@ This detection indicates that an installed service is directly using cmd.exe rat
 ### Service launching from powershell.exe
 This detection indicates that an installed service is directly using powershell.exe rather than a native service binary - this is uncommon for legitimate applications but often used by malware.
 
+### Service contains known-RAT Keyword
+This detection indicates that the service path and arguments contain a keyword often associated with Remote Access Control tools.  A list of these keywords is used to check against with RegEx - if the term appears anywhere in the Service command-line, an alert is triggered.
+
 ## Running Processes
 
 ## Network Connections
