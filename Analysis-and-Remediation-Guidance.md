@@ -212,36 +212,52 @@ trawler will scan all currently enabled Print Monitor DLLs (HKLM\SYSTEM\$current
 This detection indicates a DLL was identified that is not part of the default Windows installation (APMon, AppMon, FXSMON, localspl, tcpmon, usbmon, WSDMon).
 
 ## LSA Security/Authentication Packages
+trawler will review DLLs loaded in the context of the Local Security Authority (LSA) ($REG) to identify any anomalous programs being executed.
 
 ## Time Provider DLLs
+trawler will review DLLs loaded by Microsoft as 'Time Provider' DLLs (HKLM\SYSTEM\$currentcontrolset\Services\W32Time\TimeProviders) to help identify any anomalous DLLs being loaded.
+
+### Non-Standard Time Providers DLL
+This detection will trigger when a Time Provider DLL is found that is not part of the default set included in Windows.
 
 ## Print Processor DLLs
+trawler will scan DLLs loaded as 'Print Processor' DLLs ($REG) to help identify any anomalous programs being loaded.
 
 ## Boot/Logon Active Setup
+trawler will scan programs launched during active setup processes ($REG) to help identify anomalous program startups.
 
 ## User Initialization Logon Scripts
+trawler will scan logon scripts at $LOC to help identify anom
 
 ## ScreenSaver Executable
+trawler will check for any executable setup to be run when the screensaver is invoked ($LOC)
 
 ## Netsh DLLs
+trawler will check for any DLLs setup to be loaded in the context of netsh.exe at HKLM\SOFTWARE\Microsoft\Netsh.
 
 ## AppCert DLLs
+trawler will check for any DLLs setup to be loaded under HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Session Manager\ - these DLLs are loaded into almost every process on the system if they use common WINAPI calls such as CreateProcess, etc.
 
 ## AppInit DLLs
+trawler will scan for anomalous AppInit DLLs - libraries which are loaded by user32.dll into all processes that load user32.dll (most processes/software) [https://attack.mitre.org/techniques/T1546/010/].
 
 ## Application Shimming
+trawler will scan for anomalous application shims which can be used by attackers to hook/redirect code in a malicious manner [https://attack.mitre.org/techniques/T1546/011/].
 
 ## COM Objects
+trawler will perform a COM object scan and attempt to identify anomalous COM object software [https://attack.mitre.org/techniques/T1546/015/] - trawler contains a large allow-list of known COM-object mappings obtained from Windows 10, Server 2012, Server 2016 and Server 2019.  These mappings are used as an allow-list when scanning a target registry hive - mismatches are alerted on as potential hijacks.  This is prone to false-positives.
 
 ## LSA Notification
 
+
 ## 'Office test' Usage
-
-
+trawler will check for the 'Office Test' [https://attack.mitre.org/techniques/T1137/002/] persistence mechanism by scanning the relevant registry keys and looking for any anomalous DLLs which, if specified, will be loaded when an Office application starts up.
 
 ## Office GlobalDotName Usage
+trawler will hunt for the presence of an anomalous office template specified inside the 'GlobalDotName' key located at HKCU\software\microsoft\office\vv.v\word\options\GlobalDotName [https://cyberint.com/blog/research/office-templates-and-globaldotname-a-stealthy-office-persistence-technique/].
 
 ## Terminal Services / Autodial DLL
+
 
 ## Command AutoRun Processor Abuse
 
@@ -250,16 +266,43 @@ This detection indicates a DLL was identified that is not part of the default Wi
 ## Trust Providers
 
 ## LNK Targets
+trawler will scan recent .lnk files within each user profile directory to hunt for any potential abuse in the link target.
+
+### LNK Target contains multiple executables
+This detection will trigger if the link target seemingly contains reference to multiple executables.
+
+### LNK Target contains suspicious key-term
+This detection will trigger if the link target contains 1 or more suspicious terms, including items such as 'invoke-iex', 'frombase64', 'rundll32', etc.
+
+### LNK Target contains multiple file extensions
+This detection will trigger if the link target seemingly contains multiple extensions.
 
 ## Windows 'Phantom' DLLs
+trawler will scan running processes to hunt for indicators that a 'phantom' DLL has been loaded by the process - this includes commonly-abused DLLs such as 'WptsExtensions.dll', 'fveapi.dll', 'phoneinfo.dll', etc.
+
+### Suspicious DLL with commonly-masqueraded name loaded into running process.
+This will trigger if one or more signed 'phantom' DLLs is loaded into a running process.
+
+### Suspicious Unsigned DLL with commonly-masqueraded name loaded into running process.
+This will trigger if one or more unsigned 'phantom' DLLs is loaded into a running process.
 
 ## Unsigned EXE/DLL in critical locations
+trawler will scan critical system directories to hunt for any executable files which are not signed.
+
+### Unsigned DLL/EXE present in critical OS directory
+This detection will trigger if an unsigned executable is discovered in a critical system directory, including %WINDOWS%, %WINDOWS%\system32, %WINDOWS%\system and %WINDOWS%\temp.
 
 ## Service Paths
 
 ## PATH OS Binary Hijacks
+trawler will hunt for any potential PATH hijacks using system binary names - looking for any binary present in system32 that is also present in a PATH location prior to system32 - indicating a possible hijack of a named system binary.
+
+### Possible PATH Binary Hijack - same name as SYS32 binary in earlier PATH entry
+This detection indicates that a binary was identified having the same name as a file in system32 and existing in a prior PATH entry.  This is typically very uncommon.
 
 ## File Association Hijacks
+trawler will review existing file associations using a small allow-list to hunt for anomalous entries and other suspicious associations.
+
 
 ## Installed Certificates
 
