@@ -158,9 +158,22 @@ If any of these files has a creation date that is not equal to the last modified
 This alert indicates that one of the files above has a modification timestamp that does not match the creation timestamp - something that is typically uncommon in most Windows installations since these files do not typically receive updates.
 
 ## PowerShell Profiles
+trawler will hunt for customized PowerShell profiles that exist on disk - it is possible for adversaries to abuse these for persistence and they should be reviewed to ensure tampering has not occurred.
 
+### Review: Custom PowerShell Profile
+No filtering is performed here - these should be reviewed to ensure they are legitimate.
+
+### Review: Global Custom PowerShell Profile
+No filtering is performed here - this indicates a PowerShell profile has been created that applies to all users - it should be reviewed for legitimacy.
 
 ## Office Startup Addins
+trawler performs a variety of checks focused on Outlook/Word/Excel/etc Startup/Addins.
+
+### Potential Persistence via Outlook Application Startup
+This indicates a file was identified at a location such as AppData\Roaming\Microsoft\Outlook\VbaProject.OTM - this file should be reviewed to ensure it is legitimate.
+
+### Non-Standard Office Trusted Location
+This logic will scan the registry key located at HKEY_CURRENT_USER\SOFTWARE\Microsoft\Office\16.0\Word\Security\Trusted Locations to identify locations which are 'non-standard' and potentially have been added by an adversary.
 
 ## SilentProcessExit Monitoring
 
@@ -199,6 +212,8 @@ This alert indicates that one of the files above has a modification timestamp th
 ## LSA Notification
 
 ## 'Office test' Usage
+
+
 
 ## Office GlobalDotName Usage
 
