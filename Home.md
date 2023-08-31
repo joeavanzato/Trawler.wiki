@@ -1,5 +1,5 @@
 <p align="center">
-  <img height="300" src="https://github.com/joeavanzato/Trawler/blob/main/logo.png">
+  <img height="300" src="https://github.com/joeavanzato/Trawler/blob/main/assets/logo.png">
 </p>
 <h1 align="center">
 Dredging Windows for Persistence 
@@ -25,10 +25,10 @@ If you have examples, write-ups or ideas for additional detections or allow-list
 
 ## Example Images
 <p align="center">
-  <img src="https://github.com/joeavanzato/Trawler/blob/main/sample.PNG">
+  <img src="https://github.com/joeavanzato/Trawler/blob/main/assets/sample.PNG">
 </p>
 <p align="center">
-  <img src="https://github.com/joeavanzato/Trawler/blob/main/sample2.PNG">
+  <img src="https://github.com/joeavanzato/Trawler/blob/main/assets/sample2.PNG">
 </p>
 
 ## What is inspected?
