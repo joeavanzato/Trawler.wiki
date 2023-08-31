@@ -176,16 +176,40 @@ This indicates a file was identified at a location such as AppData\Roaming\Micro
 This logic will scan the registry key located at HKEY_CURRENT_USER\SOFTWARE\Microsoft\Office\16.0\Word\Security\Trusted Locations to identify locations which are 'non-standard' and potentially have been added by an adversary.
 
 ## SilentProcessExit Monitoring
+trawler will scan for potential abuse of process exit monitoring by adversaries via checking HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SilentProcessExit
+
+### Process Launched on SilentProcessExit
+This alert indicates that a process has been detected which will be launched upon the exiting of another specified process - this should be reviewed to ensure the use is legitimate.
 
 ## Winlogon Helper DLL
+trawler will review all currently enabled Winlogon helper DLLs (HKLM\Software\Microsoft\Windows NT\CurrentVersion\Winlogon) to identify any non-standard executables.
+
+### Potential WinLogon Helper Persistence
+This detection indicates the presence of a non-standard Winlogon Helper DLL at the above registry path that will be executed when a user logs on to the system.
 
 ## Image File Execution Option
+trawler will review keys at HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Image File Execution Options to identify any programs which have a debugger executable setup to inject into the process at runtime.
+
+### Potential Image File Execution Option Debugger Injection
+This detection indicates that the listed program will have the listed debugger program injected at runtime.
 
 ## RDP Shadowing
+trawler will scan the key located at HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services to determine the current status of RDP Shadow Consent - if enabled, this can allow the 'shadowing' of RDP sessions without user consent and may be used to steal information from unsuspecting users.
+
+### RDP Shadowing without Consent is Enabled
+This detection indicates that RDP Shadowing Consent is disabled - most often this is not the case for 'normal' environments.
 
 ## Remote UAC Settings
+trawler will check whether or not UAC is enabled for remote sessions on the target computer (HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System) - disabling this can lead to easier privilege escalation for threat actors.
+
+### UAC Disabled for Remote Sessions
+This detection indicates UAC is disabled for remote sessions.
 
 ## Print Monitor DLLs
+trawler will scan all currently enabled Print Monitor DLLs (HKLM\SYSTEM\$currentcontrolset\Control\Print\Monitors) to identify anomalous programs.
+
+### Non-Standard Print Monitor DLL
+This detection indicates a DLL was identified that is not part of the default Windows installation (APMon, AppMon, FXSMON, localspl, tcpmon, usbmon, WSDMon).
 
 ## LSA Security/Authentication Packages
 
