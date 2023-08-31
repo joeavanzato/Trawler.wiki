@@ -110,16 +110,55 @@ trawler uses regex to check the commandline of all active processes against IPv4
 trawler uses regex to check whether the executable for each running process is operating from a 'suspicious' path such as \users\administrator, \users\public or \windows\temp.
 
 ## Network Connections
+trawler checks each active TCP connection for common signs of abuse to help defenders identify suspicious connections.
+
+### Process Listening on Ephemeral Port
+trawler checks for any processes which have an actively listening TCP connection on an ephemeral port - this can include lots of false positives.
+
+### Established Connection on Suspicious Port
+trawler checks for any process which has an established TCP connection on a list of suspicious ports such as 20, 21, 22, 23, 25, 137, 138, 445, 3389 and 443.
+
+### Process running from suspicious path has Network Connection
+trawler does a final check for any process running from a suspicious path which has a TCP port open in any state.
 
 ## WMI Event Consumers
+trawler performs checks to hunt for WMI Consumers which have been setup on the system - often as a means of persistence since most normal users do not employ these techniques.
+
+### WMI ActiveScript Consumer
+trawler will alert when any ActiveScript based consumer is detected - these consumers will trigger a script when the relevant event occurs.
+
+### WMI CommandLine Consumer
+trawler will also alert when any CommandLine consumer is detected - these consumers will trigger the listed commandline when the relevant event occurs.
 
 ## Startup Items
+In this section, trawler will check all items returned by Win32_StartupCommand as well as the common Run/RunOnce/RunEx/RunOnceEx/RunServices for all HKLM/HKCU hives for any entry.
+
+### Startup Item Review
+There is no filtering done on these basic startup items - each item should be reviewed to ensure legitimacy.
 
 ## BITS Jobs
+trawler will check for any active BITS Job and the associated commandline to help analysts detect suspicious persistence.
+
+### BITS Item Review
+No filtering is done on results returned by these queries - all items should be reviewed for legitimacy.
 
 ## Windows Accessibility Features
+trawler will first check files that are commonly modified by adversaries to help achieve persistence on Windows - these include the following:
+* AtBroker.exe
+* DisplaySwitch.exe
+* Magnify.exe
+* Narrator.exe
+* osk.exe
+* sethc.exe
+* utilman.exe
+* HID.dll
+If any of these files has a creation date that is not equal to the last modified data, trawler will alert.
+
+### Potential modification of Windows Accessibility Feature
+This alert indicates that one of the files above has a modification timestamp that does not match the creation timestamp - something that is typically uncommon in most Windows installations since these files do not typically receive updates.
 
 ## PowerShell Profiles
+
 
 ## Office Startup Addins
 
