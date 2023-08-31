@@ -98,6 +98,16 @@ This detection indicates that an installed service is directly using powershell.
 This detection indicates that the service path and arguments contain a keyword often associated with Remote Access Control tools.  A list of these keywords is used to check against with RegEx - if the term appears anywhere in the Service command-line, an alert is triggered.
 
 ## Running Processes
+trawler will scan all running processes for a few common IOCs which may indicate some form of abuse.
+
+### Running Process has known-RAT Keyword
+trawler uses regex to check the commmandline of all active processes against a list of Remote Access Tool (RAT) keywords to see if there is a match.
+
+### IP Address Pattern detected in Process CommandLine
+trawler uses regex to check the commandline of all active processes against IPv4 and IPv6 regex patterns to determine if the commandline contains an IP address - which often is the case for reverse-tunnel or remote access tool software.
+
+### Suspicious Executable Path on Running Process
+trawler uses regex to check whether the executable for each running process is operating from a 'suspicious' path such as \users\administrator, \users\public or \windows\temp.
 
 ## Network Connections
 
