@@ -44,9 +44,47 @@ This page focuses on providing useful links and information regarding each possi
 * [Common File Association Hijacks and Suspicious Keywords](#file-association-hijacks)
 * [Suspicious Certificate Hunting](#installed-certificates)
 * [GPO Script Discovery/Scanning](#gpo-scripts)
+* [NLP Development Platform DLL Overrides]
+* [AeDebug/.NET/Script/Process/WER Debug Replacements]
+* [Explorer 'Load']
+* [Windows Terminal startOnUserLogin Hijacks]
+* [App Path Mismatches]
+* [Service DLL/ImagePath Mismatches]
+* [GPO Extension DLLs]
+* [Potential COM Hijacks]
+* [Non-Standard LSA Extensions]
+* [DNSServerLevelPluginDll Presence]
+* [Explorer\MyComputer Utility Hijack]
+* [Terminal Services InitialProgram Check]
+* [RDP Startup Programs]
+* [Microsoft Telemetry Commands]
+* [Non-Standard AMSI Providers]
+* [Internet Settings LUI Error DLL]
+* [PeerDist\Extension DLL]
+* [ErrorHandler.CMD Checks]
+* [Built-In Diagnostics DLL]
+* [MiniDumpAuxiliary DLLs]
+* [KnownManagedDebugger DLLs]
+* [WOW64 Compatibility Layer DLLs]
+* [EventViewer MSC Hijack]
+* [Uninstall Strings Scan]
+* [PolicyManager DLLs]
+* [SEMgr Wallet DLL]
+* [WER Runtime Exception Handlers]
+* [HTML Help (.CHM)]
+* [Remote Access Tool Artifacts (Files, Directories, Registry Keys)]
+* [ContextMenuHandler DLL Checks]
+* [Office AI.exe Presence]
+* [Notepad++ Plugins]
+* [MSDTC Registry Hijacks]
+* [Narrator DLL Hijack (MSTTSLocEnUS.DLL)]
+* [Suspicious File Location Checks]
+* [BootVerificationProgram Check]
+* [DiskCleanupHandler Checks]
+* [Low Integrity Isolation Checks]
+
 
 ## Scheduled Tasks
-
 Trawler performs multiple detections when examining Scheduled Tasks, listed below;
 * [Non-Standard Scheduled Task running as SYSTEM](#non-standard-scheduled-task-running-as-system)
 * [Scheduled Task contains an IP Address](#scheduled-task-contains-an-ip-address)
