@@ -48,40 +48,40 @@ This page focuses on providing useful links and information regarding each possi
 * [AeDebug/.NET/Script/Process/WER Debug Replacements](#aedebug/.net/script/process/wer-debug-replacements)
 * [Explorer 'Load'](#Explorer-'Load')
 * [Windows Terminal startOnUserLogin Hijacks](#Windows-Terminal-startOnUserLogin-Hijacks)
-* [App Path Mismatches]
-* [Service DLL/ImagePath Mismatches]
-* [GPO Extension DLLs]
-* [Potential COM Hijacks]
-* [Non-Standard LSA Extensions]
-* [DNSServerLevelPluginDll Presence]
-* [Explorer\MyComputer Utility Hijack]
-* [Terminal Services InitialProgram Check]
-* [RDP Startup Programs]
-* [Microsoft Telemetry Commands]
-* [Non-Standard AMSI Providers]
-* [Internet Settings LUI Error DLL]
-* [PeerDist\Extension DLL]
-* [ErrorHandler.CMD Checks]
-* [Built-In Diagnostics DLL]
-* [MiniDumpAuxiliary DLLs]
-* [KnownManagedDebugger DLLs]
-* [WOW64 Compatibility Layer DLLs]
-* [EventViewer MSC Hijack]
-* [Uninstall Strings Scan]
-* [PolicyManager DLLs]
-* [SEMgr Wallet DLL]
-* [WER Runtime Exception Handlers]
-* [HTML Help (.CHM)]
-* [Remote Access Tool Artifacts (Files, Directories, Registry Keys)]
-* [ContextMenuHandler DLL Checks]
-* [Office AI.exe Presence]
-* [Notepad++ Plugins]
-* [MSDTC Registry Hijacks]
-* [Narrator DLL Hijack (MSTTSLocEnUS.DLL)]
-* [Suspicious File Location Checks]
-* [BootVerificationProgram Check]
-* [DiskCleanupHandler Checks]
-* [Low Integrity Isolation Checks]
+* [App Path Mismatches](#App-Path-Mismatches)
+* [Service DLL/ImagePath Mismatches](#Service-DLL/ImagePath-Mismatches)
+* [GPO Extension DLLs](#GPO-Extension-DLLs)
+* [Potential COM Hijacks](#Potential-COM-Hijacks)
+* [Non-Standard LSA Extensions](#Non-Standard-LSA-Extensions)
+* [DNSServerLevelPluginDll Presence](#DNSServerLevelPluginDll-Presence)
+* [Explorer\MyComputer Utility Hijack](#Explorer\MyComputer-Utility-Hijack)
+* [Terminal Services InitialProgram Check](#Terminal-Services-InitialProgram-Check)
+* [RDP Startup Programs](#RDP-Startup-Programs)
+* [Microsoft Telemetry Commands](#Microsoft-Telemetry-Commands)
+* [Non-Standard AMSI Providers](#Non-Standard-AMSI-Providers)
+* [Internet Settings LUI Error DLL](#Internet-Settings-LUI-Error-DLL)
+* [PeerDist\Extension DLL](#PeerDist\Extension-DLL)
+* [ErrorHandler.CMD Checks](#ErrorHandler.CMD-Checks)
+* [Built-In Diagnostics DLL](#Built-In-Diagnostics-DLL)
+* [MiniDumpAuxiliary DLLs](#MiniDumpAuxiliary-DLLs)
+* [KnownManagedDebugger DLLs](#KnownManagedDebugger-DLLs)
+* [WOW64 Compatibility Layer DLLs](#WOW64-Compatibility-Layer-DLLs)
+* [EventViewer MSC Hijack](#EventViewer-MSC-Hijack)
+* [Uninstall Strings Scan](#Uninstall-Strings-Scan)
+* [PolicyManager DLLs](#PolicyManager-DLLs)
+* [SEMgr Wallet DLL](#SEMgr-Wallet-DLL)
+* [WER Runtime Exception Handlers](#WER-Runtime-Exception-Handlers)
+* [HTML Help (.CHM)](#HTML-Help-(.CHM))
+* [Remote Access Tool Artifacts (Files, Directories, Registry Keys)](#Remote-Access-Tool-Artifacts-(Files,-Directories,-Registry-Keys))
+* [ContextMenuHandler DLL Checks](#ContextMenuHandler-DLL-Checks)
+* [Office AI.exe Presence](#Office-AI.exe-Presence)
+* [Notepad++ Plugins](#Notepad++-Plugins)
+* [MSDTC Registry Hijacks](#MSDTC-Registry-Hijacks)
+* [Narrator DLL Hijack (MSTTSLocEnUS.DLL)](#Narrator-DLL-Hijack-(MSTTSLocEnUS.DLL))
+* [Suspicious File Location Checks](#Suspicious-File-Location-Checks)
+* [BootVerificationProgram Check](#BootVerificationProgram-Check)
+* [DiskCleanupHandler Checks](#DiskCleanupHandler-Checks)
+* [Low Integrity Isolation Checks](#Low-Integrity-Isolation-Checks)
 
 
 ## Scheduled Tasks
