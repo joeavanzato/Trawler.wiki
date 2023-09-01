@@ -44,10 +44,10 @@ This page focuses on providing useful links and information regarding each possi
 * [Common File Association Hijacks and Suspicious Keywords](#file-association-hijacks)
 * [Suspicious Certificate Hunting](#installed-certificates)
 * [GPO Script Discovery/Scanning](#gpo-scripts)
-* [NLP Development Platform DLL Overrides]
-* [AeDebug/.NET/Script/Process/WER Debug Replacements]
-* [Explorer 'Load']
-* [Windows Terminal startOnUserLogin Hijacks]
+* [NLP Development Platform DLL Overrides](#nlp-development-platform-dll-overrides)
+* [AeDebug/.NET/Script/Process/WER Debug Replacements](#aedebug/.net/script/process/wer-debug-replacements)
+* [Explorer 'Load'](#Explorer-'Load')
+* [Windows Terminal startOnUserLogin Hijacks](#Windows-Terminal-startOnUserLogin-Hijacks)
 * [App Path Mismatches]
 * [Service DLL/ImagePath Mismatches]
 * [GPO Extension DLLs]
