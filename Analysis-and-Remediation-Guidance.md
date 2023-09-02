@@ -295,13 +295,14 @@ trawler will check for the 'Office Test' [https://attack.mitre.org/techniques/T1
 trawler will hunt for the presence of an anomalous office template specified inside the 'GlobalDotName' key located at HKCU\software\microsoft\office\vv.v\word\options\GlobalDotName [https://cyberint.com/blog/research/office-templates-and-globaldotname-a-stealthy-office-persistence-technique/].
 
 ## Terminal Services / Autodial DLL
-
+trawler will check for any non-standard autodial DLL loaded by the Winsock library at HKLM\SYSTEM\CurrentControlSet\Services\WinSock2\Parameters\AutodialDLL.
 
 ## Command AutoRun Processor Abuse
 
 ## Outlook OTM 
 
 ## Trust Providers
+
 
 ## LNK Targets
 trawler will scan recent .lnk files within each user profile directory to hunt for any potential abuse in the link target.
@@ -341,12 +342,13 @@ This detection indicates that a binary was identified having the same name as a 
 ## File Association Hijacks
 trawler will review existing file associations using a small allow-list to hunt for anomalous entries and other suspicious associations.
 
-
 ## Installed Certificates
 
 ## GPO Scripts
 
+
 ## NLP Development Platform DLL Overrides
+
 
 ## AeDebug/.NET/Script/Process/WER Debug Replacements
 
@@ -363,18 +365,23 @@ trawler will review existing file associations using a small allow-list to hunt 
 ## Potential COM Hijacks
 
 ## Non-Standard LSA Extensions
+trawler will check for any non-standard DLLs loaded into lsass.exe under HKLM\SYSTEM\CurrentControlSet\Control\LsaExtensionConfig\LsaSrv.
 
 ## DNSServerLevelPluginDll Presence
+trawler will check HKLM\SYSTEM\CurrentControlSet\Services\DNS\Parameters for any non-standard DLL loaded by DNS activities when resolving unknown names.
 
 ## Explorer\MyComputer Utility Hijack
 
 ## Terminal Services InitialProgram Check
 
+
 ## RDP Startup Programs
 
 ## Microsoft Telemetry Commands
 
+
 ## Non-Standard AMSI Providers
+trawler will check AMSI providers located at $LOC for any non-standard programs.
 
 ## Internet Settings LUI Error DLL
 
@@ -389,12 +396,25 @@ trawler will review existing file associations using a small allow-list to hunt 
 ## KnownManagedDebugger DLLs
 
 ## WOW64 Compatibility Layer DLLs
+trawler will scan for any DLLs loaded under HKLM\SOFTWARE\Microsoft\Wow64\x86 for the purposes of assisting x86/x64 compatibility for legacy applications.
+
+### Non-Standard Wow64\x86 DLL loaded into x86 process
+This detection indicates trawler has identified a DLL that will be loaded by the system in the context of x86/x64 compatibility.  No filtering is done for this detection.
 
 ## EventViewer MSC Hijack
+trawler will scan registry keys associated with the Microsoft Management Console to hunt for any signs of tampering in the redirection commandline/URL (HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Event Viewer).
+
+### Event Viewer MSC Hijack
+This detection indicates trawler has identified a non-standard value in a registry key associated with MSC redirection (value is not empty or equal to 'http://go.microsoft.com/fwlink/events.asp').
 
 ## Uninstall Strings Scan
+When a program is uninstalled, it is possible to have a command run post-uninstall, as specified in HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall - trawler will scan these strings for suspicious key terms.
+
+### Uninstall String with Suspicious Keywords
+This detection indicates trawler has identified an uninstall/quiet uninstall string that contains suspicious key terms.
 
 ## PolicyManager DLLs
+
 
 ## SEMgr Wallet DLL
 
@@ -409,15 +429,22 @@ trawler will review existing file associations using a small allow-list to hunt 
 ## Office AI.exe Presence
 
 ## Notepad++ Plugins
+trawler will check for all installed Notepad++ plugins and alert on any non-default DLLs - this does not mean they are inherently malicious.
 
 ## MSDTC Registry Hijacks
+trawler will check the DLLs specified at HKLM\SOFTWARE\Microsoft\MSDTC\MTxOCI to look for any non-standard DLLs being loaded by MSDTC.
 
 ## Narrator DLL Hijack (MSTTSLocEnUS.DLL)
+trawler will check to see if Windows\System32\Speech\Engines\TTS\MSTTSLocEnUS.DLL is present - this DLL is loaded by Windows but is not present by default.
 
 ## Suspicious File Location Checks
+trawler will scan Users\Public, Users\Administrator and Windows\temp for any suspicious file extensions in order to identify potential malware.
 
 ## BootVerificationProgram Check
+trawler will check all currently setup BootVerificationPrograms at HKLM\SYSTEM\CurrentControlSet\Control\BootVerificationProgram - programs listed here will be launched as a service on computer startup.
 
 ## DiskCleanupHandler Checks
+trawler will scan all registeres Disk Cleanup Handlers at HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches to find any non-default handlers installed on a system.
 
 ## Low Integrity Isolation Checks
+trawler will scan all COM objects to identify any potential programs which are running without the default Low Integrity Isolation setting.
