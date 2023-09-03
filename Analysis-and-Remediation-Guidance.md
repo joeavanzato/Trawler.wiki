@@ -392,8 +392,10 @@ trawler will check AMSI providers located at $LOC for any non-standard programs.
 ## Built-In Diagnostics DLL
 
 ## MiniDumpAuxiliary DLLs
+trawler will check for any non-standard DLL specified at HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\KnownManagedDebuggingDlls - these DLLs will be loaded inside of MiniDumpWriteDump when it finds a registerered auxiliaryy DLL for a module in the target process, of which there can be multiple.
 
 ## KnownManagedDebugger DLLs
+trawler will check for any non-standard DLL specified at HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\MiniDumpAuxiliaryDlls - these DLLs will be loaded inside of MiniDumpWriteDump when it finds a registerered auxiliaryy DLL for a module in the target process, of which there can be multiple.
 
 ## WOW64 Compatibility Layer DLLs
 trawler will scan for any DLLs loaded under HKLM\SOFTWARE\Microsoft\Wow64\x86 for the purposes of assisting x86/x64 compatibility for legacy applications.
@@ -414,19 +416,24 @@ When a program is uninstalled, it is possible to have a command run post-uninsta
 This detection indicates trawler has identified an uninstall/quiet uninstall string that contains suspicious key terms.
 
 ## PolicyManager DLLs
-
+trawler will scan for any non-standard DLLs specified for use in PolicyManager as located at HKLM\SOFTWARE\Microsoft\PolicyManager\default.
 
 ## SEMgr Wallet DLL
+trawler will scan for any non-standard DLL specified at HKLM\Software\Microsoft\SEMgr\Wallet - this DLL will be called when a new Wallet is instantiated and GetMockWalletCOMInstance is exported by this wallet.
 
 ## WER Runtime Exception Handlers
+trawler will scan for any non-standard exception handlers specified at HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting\RuntimeExceptionHelperModules - these DLLs will be loaded when a process crashes to allow for the claimning of a crash as appropriate.
 
 ## HTML Help (.CHM)
+trawler will scan the keys located at 'HKCU\Software\Microsoft\HtmlHelp Author' to identify any non-standard DLLs that will be loaded when a .chm file is executed.
 
 ## Remote Access Tool Artifacts (Files, Directories, Registry Keys)
+trawler will scan the target drive for a variety of artifacts relating to different Remote Access Tools (RATs) - this includes the presence of certain files, directories and registry keys.
 
 ## ContextMenuHandler DLL Checks
 
 ## Office AI.exe Presence
+trawler will check for the presence of "$HOMEDRIVE:\Program Files\Microsoft Office\root\vfs\ProgramFilesCommon*\Microsoft Shared\OFFICE*\AI.exe" - an executable that will be launched automatically by certain Word related processes.  It is possible to replace this executable as a persistence mechanism as this file does not always exist and Word will always look for it.
 
 ## Notepad++ Plugins
 trawler will check for all installed Notepad++ plugins and alert on any non-default DLLs - this does not mean they are inherently malicious.
