@@ -286,7 +286,7 @@ trawler will scan for anomalous application shims which can be used by attackers
 trawler will perform a COM object scan and attempt to identify anomalous COM object software [https://attack.mitre.org/techniques/T1546/015/] - trawler contains a large allow-list of known COM-object mappings obtained from Windows 10, Server 2012, Server 2016 and Server 2019.  These mappings are used as an allow-list when scanning a target registry hive - mismatches are alerted on as potential hijacks.  This is prone to false-positives.
 
 ## LSA Notification
-
+trawler will scan specified notification DLLs for any non-standard entries at HKLM\SYSTEM\$currentcontrolset\Control\Lsa.
 
 ## 'Office test' Usage
 trawler will check for the 'Office Test' [https://attack.mitre.org/techniques/T1137/002/] persistence mechanism by scanning the relevant registry keys and looking for any anomalous DLLs which, if specified, will be loaded when an Office application starts up.
@@ -298,11 +298,11 @@ trawler will hunt for the presence of an anomalous office template specified ins
 trawler will check for any non-standard autodial DLL loaded by the Winsock library at HKLM\SYSTEM\CurrentControlSet\Services\WinSock2\Parameters\AutodialDLL.
 
 ## Command AutoRun Processor Abuse
+trawler will scan for any non-default command processors setup at keys such as HKCU\Software\Microsoft\Command Processor - these can be abused to achieve code execution when a command is entered on the system.
 
 ## Outlook OTM 
 
 ## Trust Providers
-
 
 ## LNK Targets
 trawler will scan recent .lnk files within each user profile directory to hunt for any potential abuse in the link target.
@@ -332,6 +332,7 @@ trawler will scan critical system directories to hunt for any executable files w
 This detection will trigger if an unsigned executable is discovered in a critical system directory, including %WINDOWS%, %WINDOWS%\system32, %WINDOWS%\system and %WINDOWS%\temp.
 
 ## Service Paths
+trawler will scan for unquoted service path hijack attempts that a threat actor may be attempting to abuse for privilege escalation and/or persistence.
 
 ## PATH OS Binary Hijacks
 trawler will hunt for any potential PATH hijacks using system binary names - looking for any binary present in system32 that is also present in a PATH location prior to system32 - indicating a possible hijack of a named system binary.
@@ -343,26 +344,33 @@ This detection indicates that a binary was identified having the same name as a 
 trawler will review existing file associations using a small allow-list to hunt for anomalous entries and other suspicious associations.
 
 ## Installed Certificates
+trawler will examine all installed certificates and perform a variety of checks looking for anomalous features, including listing all non-default certificates, validating root certificates and listing certificates that are from non-standard issuing authorities.
 
 ## GPO Scripts
-
+trawler will scan any existing GPO scripts for user logon/logoff and computer startup/shutdown for suspicious key words that may indicate abuse of this mechanism for persistence or other adversary behavior.
 
 ## NLP Development Platform DLL Overrides
-
+trawler will scan for any override DLLs specified in keys under HKLM\SYSTEM\CurrentControlSet\Control\ContentIndex\Language - these DLLs may be loaded by SearchIndexer.exe.
 
 ## AeDebug/.NET/Script/Process/WER Debug Replacements
+trawler will check for non-standard DLLs specified at locations for multiple debuggers such as HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AeDebug and HKLM\Software\Microsoft\Windows\Windows Error Reporting\Hangs.
 
 ## Explorer 'Load'
 
 ## Windows Terminal startOnUserLogin Hijacks
+trawler will scan terminal logon profiles to identify any suspicious software that is setup to execute when a user logs on to the system remotely, typically located at C:\Users\_USER_\AppData\Local\Packages\Microsoft.WindowsTerminal*\LocalState\settings.json.
 
 ## App Path Mismatches
+trawler will scan 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths' for any named executables that do not match the value specified in the 'Name' key - this can lead to possible privilege escalation or persistence by skilled attackers.
 
 ## Service DLL/ImagePath Mismatches
+trawler will scan HKLM\SYSTEM\$currentcontrolset\Services and hunt for any mismatches between defined ImagePath and PathName values - it is possible for skilled attackers to manipulate registry values to substitute their own code instead of a legitimate service, leading to persistence and/or privilege escalation.
 
 ## GPO Extension DLLs
+trawler will scan currently installed GPO extension DLLs specified at HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon\GPExtensions for any non-standard DLLs - these should be reviewed to ensure they are legitimate.
 
 ## Potential COM Hijacks
+trawler will scan COM Objects in the registry to attempt to identify potential hijacks - this detection is prone to false positives due to many factors.  Trawler maintains a large allow-list for 'default' COM object mappings obtained from Windows 10, Server 2012, Server 2016 and Server 2019 - this helps reduce noise wherever possible but it is not perfect.  
 
 ## Non-Standard LSA Extensions
 trawler will check for any non-standard DLLs loaded into lsass.exe under HKLM\SYSTEM\CurrentControlSet\Control\LsaExtensionConfig\LsaSrv.
@@ -372,8 +380,8 @@ trawler will check HKLM\SYSTEM\CurrentControlSet\Services\DNS\Parameters for any
 
 ## Explorer\MyComputer Utility Hijack
 
-## Terminal Services InitialProgram Check
 
+## Terminal Services InitialProgram Check
 
 ## RDP Startup Programs
 
@@ -384,12 +392,16 @@ trawler will check HKLM\SYSTEM\CurrentControlSet\Services\DNS\Parameters for any
 trawler will check AMSI providers located at $LOC for any non-standard programs.
 
 ## Internet Settings LUI Error DLL
+trawler will scan for any abnormal DLLs present under HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\LUI, which normally contains a DLL used by wininet.dll.
 
 ## PeerDist\Extension DLL
+trawler will scan for any non-standard DLL specified at HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\PeerDist\Extension - this DLL will be used during certain P2P functionality by wininet.dll.
 
 ## ErrorHandler.CMD Checks
+trawler will check for the presence of %HOMEDRIVE%\windows\Setup\Scripts\ErrorHandler.cmd - this file may be executed during certain error handling automations within Windows.
 
 ## Built-In Diagnostics DLL
+trawler will check for non-standard DLLs specified in paths such as HKLM\SOFTWARE\WOW6432Node\Microsoft\BidInterface\Loader - these DLLs will be loaded as part of ADO.NET Tracing Diagnostics.
 
 ## MiniDumpAuxiliary DLLs
 trawler will check for any non-standard DLL specified at HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\KnownManagedDebuggingDlls - these DLLs will be loaded inside of MiniDumpWriteDump when it finds a registerered auxiliaryy DLL for a module in the target process, of which there can be multiple.
