@@ -28,11 +28,11 @@ At a minimum, detections must include the 5 core fields: Name, Risk, Source, Tec
 In general, please follow the below guidelines for metadata fields:
 
 1.  Please try to use these standardized fields as much as possible:
-* **Location **[string] - Use this to represent WHERE a detection exists - usually a file or registry path
-* **EntryName **[string] - Use this to represent a registry key name, file name etc
-* **EntryValue **[string] - Use this to represent usually the main 'item' in the detection - registry value, file name, etc
+* **Location** [string] - Use this to represent WHERE a detection exists - usually a file or registry path
+* **EntryName** [string] - Use this to represent a registry key name, file name etc
+* **EntryValue** [string] - Use this to represent usually the main 'item' in the detection - registry value, file name, etc
 * **SuspiciousEntry** [string] - Use this if there was some logic included to help the analyst understand WHAT caused a detection
-* **Created **[datetime]
+* **Created** [datetime]
 * **Modified** [datetime]
 
 2.  When possible, include Created and Modified field as a datetime string, such as file metadata - always use LOCAL time for this, UTC time is automatically added to ALL datetime objects when processing detections.
