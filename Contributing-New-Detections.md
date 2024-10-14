@@ -34,6 +34,7 @@ In general, please follow the below guidelines for metadata fields:
 * **SuspiciousEntry** [string] - Use this if there was some logic included to help the analyst understand WHAT caused a detection
 * **Created** [datetime]
 * **Modified** [datetime]
+* **Hash** [string] - If there is a hash of value, include it here as in the above example.
 
 2.  When possible, include Created and Modified field as a datetime string, such as file metadata - always use LOCAL time for this, UTC time is automatically added to ALL datetime objects when processing detections.
 * If you are able to, also include a comparison against $threshold_date - this is a date that is setup during initialization and we should ignore detections which have 'occurred' prior to this date - this needs to be interpreted for each detection as appropriate rather than being decided globally.
