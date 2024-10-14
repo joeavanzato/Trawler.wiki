@@ -40,3 +40,12 @@ In general, please follow the below guidelines for metadata fields:
 * If you are able to, also include a comparison against $threshold_date - this is a date that is setup during initialization and we should ignore detections which have 'occurred' prior to this date - this needs to be interpreted for each detection as appropriate rather than being decided globally.
 
 3.  Risk should be a string value as "Very Low", "Low", "Medium", "High", "Very High"
+
+4.  There are multiple script-level variables setup to help augment developers with data shared across multiple detections - please see below:
+* **$suspicious_process_paths**- Array containing regex items that represent typically-suspicious paths for processes to execute from
+* **$suspicious_extensions** - Array containing typically-suspicious extensions often seen during investigations
+* **$ipv4_pattern, $ipv6_pattern** - Special regex used to help validate whether or not something is an IP address or to extract an IP from some other data.
+* **$office_addin_extensions** - A list of extensions associated with Office AddIns
+* **$rat_terms** - A list of strings associated with RMM Installs/Processes/Services
+* **$suspicious_software** - A list of regex associated with 'suspicious' software - primary RMM/Transfer type utilities
+* **$threshold_date** - A date that should be used for time-based comparisons to check if we should discard a specific detection due to age.
